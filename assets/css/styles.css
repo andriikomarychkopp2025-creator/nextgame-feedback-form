@@ -1,0 +1,46 @@
+/* NextGame — ЛР9, власні стилі.
+   Уся верстка зроблена класами Tailwind (токени — у assets/js/tailwind.config.js).
+   Тут лише те, що класами не задати або незручно. */
+
+/* Темна схема для нативних елементів: список <select>, чекбокс, скролбари. */
+:root {
+	color-scheme: dark;
+}
+
+/* Поки відкрите модальне вікно, сторінка під ним не прокручується. */
+body:has(dialog[open]) {
+	overflow: hidden;
+}
+
+/* Модальне вікно: коротка поява без «стрибків» (≈150 мс). */
+dialog[open] {
+	animation: modal-in 150ms ease-out;
+}
+
+dialog[open]::backdrop {
+	animation: backdrop-in 150ms ease-out;
+}
+
+@keyframes modal-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
+@keyframes backdrop-in {
+	from {
+		opacity: 0;
+	}
+}
+
+/* Хто вимкнув анімації в системі — тому без них. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after,
+	::backdrop {
+		animation: none !important;
+		transition: none !important;
+	}
+}

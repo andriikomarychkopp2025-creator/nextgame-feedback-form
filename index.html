@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#0E0C12">
+	<title>Зворотний зв'язок — NextGame</title>
+	<meta name="description" content="Напиши команді NextGame: запропонуй гру до каталогу, повідом про неточний підбір або запропонуй співпрацю.">
+	<link rel="icon" href="assets/images/logo-icon.svg" type="image/svg+xml">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+	<!-- Tailwind CSS (Play CDN) + дизайн-токени NextGame -->
+	<script src="https://cdn.tailwindcss.com"></script>
+	<script src="assets/js/tailwind.config.js"></script>
+	<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="flex min-h-screen flex-col bg-page font-sans leading-[normal] text-ink antialiased">
+	<!-- Посилання для клавіатури: з'являється при першому натисканні Tab -->
+	<a href="#feedback-form" class="sr-only rounded-lg bg-primary px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:outline focus:outline-2 focus:outline-offset-[3px] focus:outline-accent-bright">Перейти до форми</a>
+
+	<!-- ===== Шапка ===== -->
+	<header class="border-b border-line bg-chrome">
+		<div class="mx-auto flex w-full max-w-[1248px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-6 py-3 lg:min-h-[88px]">
+			<a href="https://nextgame-komarychko.netlify.app/" aria-label="NextGame — на головну" class="inline-flex min-h-11 shrink-0 items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">
+				<img src="assets/images/logo-icon.svg" alt="" width="48" height="28" class="h-7 w-auto"><span class="text-xl font-bold leading-[29px] text-brand sm:text-2xl">NextGame</span>
+			</a>
+
+			<!-- Меню: на мобільному переноситься під логотип, від md — в один рядок -->
+			<nav aria-label="Головне меню" class="w-full md:w-auto">
+				<ul class="flex flex-wrap gap-x-6 gap-y-1">
+					<li><a href="https://nextgame-komarychko.netlify.app/quiz-1.html" class="inline-flex min-h-11 items-center rounded-sm text-[15px] text-muted transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Підібрати гру</a></li>
+					<li><a href="https://nextgame-komarychko.netlify.app/catalog.html" class="inline-flex min-h-11 items-center rounded-sm text-[15px] text-muted transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Каталог</a></li>
+					<li><a href="https://nextgame-komarychko.netlify.app/about.html" class="inline-flex min-h-11 items-center rounded-sm text-[15px] text-muted transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Про нас</a></li>
+					<li><a href="#feedback-form" aria-current="page" class="inline-flex min-h-11 items-center rounded-sm text-[15px] font-semibold text-ink underline decoration-[1.5px] underline-offset-[5px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Зворотний зв'язок</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main class="flex-1">
+		<section aria-labelledby="contact-title" class="mx-auto w-full max-w-[1248px] px-6 py-10 md:py-16">
+			<div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+
+				<!-- ===== Ліва колонка: про що можна написати ===== -->
+				<div class="mx-auto w-full max-w-2xl lg:col-span-5 lg:max-w-none">
+					<p class="mb-5 inline-flex items-center gap-1.5 rounded-md border border-line-soft bg-surface px-3 py-[7px] text-[13px] font-medium text-accent-bright">
+						<span aria-hidden="true">💬</span> Відповідаємо протягом доби
+					</p>
+					<h1 id="contact-title" class="mb-4 text-[32px] font-bold leading-[1.18] tracking-[-0.01em] md:text-[40px]">Напиши команді NextGame</h1>
+					<p class="mb-8 text-base leading-[1.55] text-muted md:text-lg">Не знайшов улюблену гру в каталозі, квіз підібрав щось не те або маєш ідею? Розкажи — кожне звернення читає жива людина.</p>
+
+					<h2 class="mb-4 text-base font-semibold text-ink">З чим можемо допомогти</h2>
+					<ul class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
+						<li class="flex gap-3 rounded-xl border border-line-soft bg-surface p-4">
+							<span class="text-xl leading-6" aria-hidden="true">🎮</span>
+							<div>
+								<p class="font-semibold">Додати гру</p>
+								<p class="mt-1 text-sm leading-5 text-muted">Запропонуй гру, якої бракує в каталозі.</p>
+							</div>
+						</li>
+						<li class="flex gap-3 rounded-xl border border-line-soft bg-surface p-4">
+							<span class="text-xl leading-6" aria-hidden="true">🐞</span>
+							<div>
+								<p class="font-semibold">Неточний підбір</p>
+								<p class="mt-1 text-sm leading-5 text-muted">Опиши свої відповіді в квізі — розберемося.</p>
+							</div>
+						</li>
+						<li class="flex gap-3 rounded-xl border border-line-soft bg-surface p-4">
+							<span class="text-xl leading-6" aria-hidden="true">🤝</span>
+							<div>
+								<p class="font-semibold">Співпраця</p>
+								<p class="mt-1 text-sm leading-5 text-muted">Для студій, магазинів і стримерів.</p>
+							</div>
+						</li>
+					</ul>
+				</div>
+
+				<!-- ===== Права колонка: форма ===== -->
+				<div class="mx-auto w-full max-w-2xl lg:col-span-7 lg:max-w-none">
+					<div class="rounded-2xl border border-line-soft bg-surface p-5 sm:p-8">
+						<h2 class="text-xl font-bold leading-7 md:text-2xl">Форма зворотного зв'язку</h2>
+						<p id="form-note" class="mb-6 mt-2 text-sm leading-5 text-muted">Поля, позначені <span class="text-red-400" aria-hidden="true">*</span><span class="sr-only">зірочкою</span>, обов'язкові.</p>
+
+						<!-- novalidate: вимикаємо стандартні підказки браузера, перевіряє validation.js -->
+						<form id="feedback-form" action="#" method="post" novalidate aria-describedby="form-note" class="grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-2">
+
+							<!-- Ім'я -->
+							<div class="flex flex-col">
+								<label for="name" class="mb-2 text-sm font-semibold leading-5">Ім'я <span class="text-red-400" aria-hidden="true">*</span></label>
+								<input id="name" name="name" type="text" autocomplete="given-name" placeholder="Андрій" maxlength="50" required aria-invalid="false" aria-describedby="name-error"
+									class="block min-h-12 w-full rounded-lg border border-line bg-raised px-4 py-3 text-base leading-6 text-ink placeholder:text-muted transition-colors duration-200 hover:bg-raised-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+								<p id="name-error" class="mt-1.5 min-h-5 text-sm leading-5 text-red-400" aria-live="polite"></p>
+							</div>
+
+							<!-- Email -->
+							<div class="flex flex-col">
+								<label for="email" class="mb-2 text-sm font-semibold leading-5">Email <span class="text-red-400" aria-hidden="true">*</span></label>
+								<input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" maxlength="100" required aria-invalid="false" aria-describedby="email-error"
+									class="block min-h-12 w-full rounded-lg border border-line bg-raised px-4 py-3 text-base leading-6 text-ink placeholder:text-muted transition-colors duration-200 hover:bg-raised-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+								<p id="email-error" class="mt-1.5 min-h-5 text-sm leading-5 text-red-400" aria-live="polite"></p>
+							</div>
+
+							<!-- Телефон -->
+							<div class="flex flex-col">
+								<label for="phone" class="mb-2 text-sm font-semibold leading-5">Телефон <span class="text-red-400" aria-hidden="true">*</span></label>
+								<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380671234567" maxlength="20" required aria-invalid="false" aria-describedby="phone-hint phone-error"
+									class="block min-h-12 w-full rounded-lg border border-line bg-raised px-4 py-3 text-base leading-6 text-ink placeholder:text-muted transition-colors duration-200 hover:bg-raised-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+								<p id="phone-hint" class="mt-1.5 text-[13px] leading-5 text-muted">Формат +380XXXXXXXXX. Пробіли, дефіси й дужки приберемо самі.</p>
+								<p id="phone-error" class="min-h-5 text-sm leading-5 text-red-400" aria-live="polite"></p>
+							</div>
+
+							<!-- Тема (необов'язкове поле, без валідації) -->
+							<div class="flex flex-col">
+								<label for="topic" class="mb-2 text-sm font-semibold leading-5">Тема <span class="font-normal text-muted">(необов'язково)</span></label>
+								<div class="relative">
+									<select id="topic" name="topic"
+										class="block min-h-12 w-full cursor-pointer appearance-none rounded-lg border border-line bg-raised py-3 pl-4 pr-11 text-base leading-6 text-ink transition-colors duration-200 hover:bg-raised-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+										<option value="question">Загальне питання</option>
+										<option value="add-game">Додати гру до каталогу</option>
+										<option value="bad-match">Неточний підбір у квізі</option>
+										<option value="partnership">Співпраця</option>
+									</select>
+									<svg class="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-muted" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>
+								</div>
+							</div>
+
+							<!-- Повідомлення: на всю ширину -->
+							<div class="flex flex-col md:col-span-2">
+								<label for="message" class="mb-2 text-sm font-semibold leading-5">Повідомлення <span class="text-red-400" aria-hidden="true">*</span></label>
+								<textarea id="message" name="message" rows="5" maxlength="1000" placeholder="Наприклад: додайте, будь ласка, Hollow Knight: Silksong до каталогу" required aria-invalid="false" aria-describedby="message-hint message-error"
+									class="block min-h-32 w-full resize-y rounded-lg border border-line bg-raised px-4 py-3 text-base leading-6 text-ink placeholder:text-muted transition-colors duration-200 hover:bg-raised-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-surface"></textarea>
+								<div class="mt-1.5 flex items-start justify-between gap-4">
+									<p id="message-hint" class="text-[13px] leading-5 text-muted">Від 10 до 1000 символів.</p>
+									<!-- Лічильник дублює підказку візуально, тому прихований від скрінрідерів -->
+									<p id="message-counter" class="shrink-0 text-[13px] leading-5 text-muted tabular-nums" aria-hidden="true">0 / 1000</p>
+								</div>
+								<p id="message-error" class="min-h-5 text-sm leading-5 text-red-400" aria-live="polite"></p>
+							</div>
+
+							<!-- Згода: увесь блок — це label, тож по ньому зручно влучити пальцем -->
+							<div class="md:col-span-2">
+								<label for="agreement" data-checkbox-box class="flex cursor-pointer items-start gap-3 rounded-lg border border-line bg-raised p-4 transition-colors duration-200 hover:bg-raised-hover">
+									<input id="agreement" name="agreement" type="checkbox" required aria-invalid="false" aria-describedby="agreement-error"
+										class="mt-0.5 size-5 shrink-0 cursor-pointer rounded accent-primary focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-bright">
+									<span class="text-sm leading-5">Я погоджуюся на обробку моїх персональних даних для відповіді на звернення <span class="text-red-400" aria-hidden="true">*</span></span>
+								</label>
+								<p id="agreement-error" class="mt-1.5 min-h-5 text-sm leading-5 text-red-400" aria-live="polite"></p>
+							</div>
+
+							<!-- Кнопка і загальний статус форми -->
+							<div class="flex flex-col gap-3 md:col-span-2">
+								<button id="submit-btn" type="submit"
+									class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-8 py-3 text-base font-semibold leading-6 text-white shadow-lg shadow-violet-500/30 transition duration-200 hover:bg-primary-dark active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright disabled:cursor-wait disabled:opacity-70 md:w-auto md:self-start">
+									Надіслати
+								</button>
+								<!-- Сюди validation.js пише підсумок, якщо форму не вдалося відправити -->
+								<p id="form-status" role="status" class="text-sm leading-5 text-red-400"></p>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- ===== Модальне вікно успіху (нативний <dialog>) ===== -->
+	<dialog id="success-modal" aria-labelledby="modal-title" aria-describedby="modal-text"
+		class="m-auto max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-line-soft bg-surface p-0 text-ink shadow-2xl backdrop:bg-black/70">
+		<div id="modal-card" class="relative px-6 pb-6 pt-10 text-center sm:px-8 sm:pb-8">
+			<button type="button" data-modal-close aria-label="Закрити вікно"
+				class="absolute right-3 top-3 inline-flex size-11 items-center justify-center rounded-lg text-muted transition-colors duration-200 hover:bg-raised hover:text-ink focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-bright">
+				<svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+			</button>
+			<div class="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-green-500/15 text-green-400" aria-hidden="true">
+				<svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+			</div>
+			<h2 id="modal-title" class="text-xl font-bold leading-7">Форму заповнено правильно</h2>
+			<p id="modal-text" class="mt-3 text-base leading-6 text-muted">Дякуємо, <span id="modal-name" class="font-semibold text-ink"></span>! Усі поля пройшли клієнтську валідацію.</p>
+			<p class="mt-3 rounded-lg bg-raised px-4 py-3 text-sm leading-5 text-muted">Це демонстраційна версія без сервера: відбулася лише <strong class="font-semibold text-ink">імітація надсилання</strong>, дані нікуди не передано.</p>
+			<button type="button" data-modal-close autofocus
+				class="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-primary px-6 py-3 text-base font-semibold text-white transition duration-200 hover:bg-primary-dark active:scale-[0.98] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">
+				Зрозуміло
+			</button>
+		</div>
+	</dialog>
+
+	<!-- ===== Підвал ===== -->
+	<footer class="border-t border-line bg-chrome">
+		<div class="mx-auto flex w-full max-w-[1248px] flex-col gap-6 px-6 py-8 md:flex-row md:items-center md:justify-between">
+			<p class="text-sm leading-[21px] text-muted">Сервіс автоматичного підбору відеоігор під твій контекст, час та бюджет.</p>
+			<a href="mailto:support@nextgame.com" class="inline-flex min-h-11 items-center rounded-sm text-sm text-brand-soft transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">support@nextgame.com</a>
+		</div>
+		<div class="mx-auto w-full max-w-[1248px] px-6 pb-8">
+			<p class="text-[13px] leading-5 text-muted">© 2026 NextGame. Лабораторна робота №9 — адаптивна форма зворотного зв'язку.</p>
+		</div>
+	</footer>
+
+	<script src="assets/js/validation.js"></script>
+</body>
+</html>
