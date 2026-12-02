@@ -6,7 +6,8 @@
 
 ## Live Demo
 
-- Vercel: _додати посилання `https://….vercel.app` після деплою_
+- Vercel: https://nextgame-feedback-form.vercel.app
+- GitHub: https://github.com/andriikomarychkopp2025-creator/nextgame-feedback-form
 - Основний сайт NextGame (ЛР6–8): https://nextgame-komarychko.netlify.app/
 
 ## Структура
